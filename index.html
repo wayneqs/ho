@@ -1,0 +1,1569 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HTML Presentation Template</title>
+  <meta name="color-scheme" content="light dark" />
+  <style>
+    :root{
+      --bg: #0b1020;
+      --panel: rgba(255,255,255,.06);
+      --stroke: rgba(255,255,255,.12);
+      --text: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.72);
+      --muted2: rgba(255,255,255,.58);
+      --shadow: 0 18px 50px rgba(0,0,0,.35);
+      --radius: 18px;
+
+      --a: #7c3aed;  /* violet */
+      --b: #22c55e;  /* green */
+      --c: #06b6d4;  /* cyan */
+      --d: #f97316;  /* orange */
+      --e: #e11d48;  /* rose */
+      --f: #facc15;  /* amber */
+
+      --sidebarW: 330px;
+      --sidebarCollapsedW: 76px;
+
+      /* Normal mode sizing */
+      --maxW: 1440px;
+      --slidePad: 32px;
+      --minSlideH: 640px;
+
+      --h2: clamp(24px, 2.2vw + 12px, 40px);
+      --sub: clamp(15px, .55vw + 12px, 18px);
+      --cardTitle: 14.5px;
+      --cardBody: 13.5px;
+      --list: 14px;
+      --kv: 14px;
+    }
+
+    /* Presenter mode: bigger + wider + cleaner */
+    body.presenter{
+      --maxW: 1720px;
+      --slidePad: 44px;
+      --minSlideH: 740px;
+
+      --h2: clamp(30px, 2.7vw + 14px, 52px);
+      --sub: clamp(17px, .8vw + 12px, 22px);
+      --cardTitle: 16px;
+      --cardBody: 15px;
+      --list: 16px;
+      --kv: 16px;
+    }
+
+    @media (prefers-color-scheme: light) {
+      :root{
+        --bg: #f6f7fb;
+        --panel: rgba(255,255,255,.9);
+        --stroke: rgba(10,15,30,.10);
+        --text: rgba(10,15,30,.92);
+        --muted: rgba(10,15,30,.70);
+        --muted2: rgba(10,15,30,.55);
+        --shadow: 0 18px 50px rgba(10,15,30,.10);
+      }
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background:
+        radial-gradient(1200px 800px at 15% 10%, rgba(124,58,237,.26), transparent 60%),
+        radial-gradient(1100px 700px at 90% 20%, rgba(6,182,212,.18), transparent 58%),
+        radial-gradient(900px 600px at 70% 95%, rgba(34,197,94,.16), transparent 55%),
+        radial-gradient(800px 500px at 10% 85%, rgba(249,115,22,.12), transparent 55%),
+        var(--bg);
+      color: var(--text);
+      overflow: auto;
+    }
+
+    /* Layout */
+    .app{
+      min-height: 100%;
+      height: auto;              /* allow growth */
+      display:grid;
+      grid-template-columns: var(--sidebarW) 1fr;
+      transition: grid-template-columns .18s ease;
+      align-items: start;        /* prevent stretching */
+    }
+
+    body.sidebar-collapsed .app{ grid-template-columns: var(--sidebarCollapsedW) 1fr; }
+    body.presenter .app{ grid-template-columns: 1fr; } /* presenter hides sidebar */
+
+    /* Sidebar */
+    /* Keep sidebar visible while page scrolls */
+    .sidebar{
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      border-right: 1px solid var(--stroke);
+      background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+      backdrop-filter: blur(14px);
+      padding: 20px 18px;
+      overflow:auto;
+      transition: padding .18s ease;
+    }
+    body.sidebar-collapsed .sidebar{ padding: 16px 10px; }
+    body.presenter .sidebar{ display:none; }
+
+    .brand{
+      display:flex; gap:12px; align-items:center;
+      padding: 6px 6px 14px;
+      border-bottom: 1px solid var(--stroke);
+      margin-bottom: 14px;
+      justify-content:space-between;
+    }
+    .brandLeft{
+      display:flex; gap:12px; align-items:center;
+      min-width:0; flex:1;
+    }
+    .logo{
+      width:42px;height:42px;border-radius:14px;
+      background: radial-gradient(18px 18px at 30% 30%, rgba(255,255,255,.55), rgba(255,255,255,0)),
+                  linear-gradient(135deg, rgba(124,58,237,.95), rgba(6,182,212,.85));
+      box-shadow: 0 10px 25px rgba(0,0,0,.18);
+      display:grid; place-items:center;
+      border: 1px solid rgba(255,255,255,.22);
+      flex: 0 0 auto;
+    }
+    body.sidebar-collapsed .logo{
+      display: none;
+    }
+    body.sidebar-collapsed .brandLeft{
+      justify-content: center;
+    }
+    .monogram{
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      font-size: 16px;
+      line-height: 1;
+      color: rgba(255,255,255,.95);
+      text-shadow: 0 10px 22px rgba(0,0,0,.25);
+      user-select: none;
+    }
+
+    @media (prefers-color-scheme: light){
+      .monogram{
+        color: rgba(255,255,255,.95); /* keeps strong contrast on the gradient */
+        text-shadow: 0 10px 22px rgba(10,15,30,.18);
+      }
+    }
+    .brandText{ min-width:0; }
+    .brand h1{ font-size: 14px; margin:0; line-height:1.2; letter-spacing:.2px; }
+    .brand p{ margin:2px 0 0; font-size: 12px; color: var(--muted); }
+
+    .collapseBtn{
+      all:unset; cursor:pointer;
+      width:34px;height:34px;
+      border-radius:12px;
+      border:1px solid var(--stroke);
+      background: rgba(255,255,255,.06);
+      display:grid; place-items:center;
+      transition: transform .12s ease, background .12s ease;
+    }
+    .collapseBtn:hover{ transform: translateY(-1px); background: rgba(255,255,255,.09); }
+
+    .nav{ display:flex; flex-direction:column; gap:10px; padding-bottom: 18px; }
+    .nav button{
+      all:unset; cursor:pointer;
+      display:flex; gap:12px;
+      padding: 12px 12px;
+      border-radius: 14px;
+      border: 1px solid transparent;
+      transition: transform .12s ease, background .12s ease, border-color .12s ease;
+      align-items:flex-start;
+    }
+    .nav button:hover{
+      background: rgba(255,255,255,.06);
+      border-color: rgba(255,255,255,.10);
+      transform: translateY(-1px);
+    }
+    .nav button[aria-current="true"]{
+      background: linear-gradient(135deg, rgba(124,58,237,.20), rgba(6,182,212,.14));
+      border-color: rgba(124,58,237,.35);
+      box-shadow: 0 14px 32px rgba(124,58,237,.10);
+    }
+    .nav .k{
+      width:28px;height:28px;border-radius:10px;
+      display:grid;place-items:center;
+      border:1px solid var(--stroke);
+      background: rgba(255,255,255,.06);
+      flex: 0 0 auto;
+      margin-top:1px;
+    }
+    .nav .t{ display:flex;flex-direction:column;gap:2px; min-width:0; }
+    .nav .t .title{ font-size:13px; white-space:nowrap; overflow:hidden;text-overflow:ellipsis; }
+    .nav .t .sub{
+      font-size:12px;color:var(--muted2);
+      display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical;
+      overflow:hidden;
+    }
+
+    body.sidebar-collapsed .brandText{ display:none; }
+    body.sidebar-collapsed .nav .t{ display:none; }
+    body.sidebar-collapsed .sidebar .hint{ display:none; }
+    body.sidebar-collapsed .nav button{ justify-content:center; padding: 10px; }
+
+    .sidebar .hint{
+      border-top: 1px solid var(--stroke);
+      padding-top: 12px;
+      font-size: 12px;
+      color: var(--muted2);
+      display:flex; gap:10px; align-items:center; justify-content:space-between;
+    }
+    .chip{
+      padding: 6px 8px;
+      border: 1px solid var(--stroke);
+      background: rgba(255,255,255,.05);
+      border-radius: 999px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .twHead{
+      display:flex;
+      align-items:center;
+      gap: 8px;
+    }
+
+    .twBadge{
+      width: 26px;
+      height: 22px;
+      border-radius: 999px;
+      display:grid;
+      place-items:center;
+      font-weight: 900;
+      font-size: 12px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.08);
+      color: var(--text);
+    }
+
+    /* Make badge match the danger theme */
+    .callout.danger .twBadge{
+      border-color: rgba(225,29,72,.28);
+      background: rgba(225,29,72,.14);
+    }
+
+    .twGrid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 10px;
+      margin-top: 2px;
+    }
+
+    .twItem{
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.06);
+      border-radius: 14px;
+      padding: 9px 10px;
+    }
+
+    .callout.danger .twItem{
+      border-color: rgba(225,29,72,.22);
+      background: rgba(225,29,72,.08);
+    }
+
+    .twK{
+      font-weight: 900;
+      font-size: 12.5px;
+      letter-spacing: .1px;
+      margin: 0;
+    }
+
+    .twV{
+      margin-top: 4px; line-height: 1.3;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    /* Make it 1 column on narrow widths (incl. mobile) */
+    @media (max-width: 900px){
+      .twGrid{ grid-template-columns: 1fr; }
+    }
+    /* Chip rows inside callouts */
+    .calloutChips{
+      display:grid;
+      gap: 10px;
+    }
+
+    /* was: align-items: start; */
+    .calloutChipRow{
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 10px;
+      align-items: center;   /* <-- change to center */
+    }
+
+    /* remove the nudge */
+    .calloutChipLabel{
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--muted);
+      padding-top: 0;        /* <-- was 3px */
+    }
+
+    .calloutChipWrap{
+      display:flex;
+      flex-wrap:wrap;
+      gap: 8px;
+    }
+
+    .calloutChip{
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--stroke);
+      background: rgba(255,255,255,.06);
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    /* Callout tone variants */
+    .callout.danger{
+      border-color: rgba(225,29,72,.28);
+      background: linear-gradient(135deg, rgba(225,29,72,.14), rgba(249,115,22,.08));
+    }
+
+    /* Make chips feel a bit more “warning” inside danger callout */
+    .callout.danger .calloutChip{
+      border-color: rgba(225,29,72,.22);
+      background: rgba(225,29,72,.10);
+      color: rgba(255,255,255,.88);
+    }
+
+
+    @media (prefers-color-scheme: light){
+      .callout.danger .calloutChip{
+        color: rgba(10,15,30,.80);
+      }
+    }
+
+    /* Main */
+
+    .main{
+      overflow: visible;         /* no nested scrolling */
+      padding: 26px 22px;
+      display:flex;
+      justify-content:center;
+    }
+    body.presenter .main{ padding: 26px 18px; }
+
+    .deck{ width: min(100%, var(--maxW)); display:flex; gap:0; }
+
+    /* Slide */
+    .slide{
+      width:100%;
+      border-radius: calc(var(--radius) + 6px);
+      border: 1px solid var(--stroke);
+      background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.03));
+      backdrop-filter: blur(14px);
+      box-shadow: var(--shadow);
+      padding: var(--slidePad);
+      position:relative;
+      overflow:hidden;
+      min-height: var(--minSlideH);
+      display:flex;
+      flex-direction:column;
+      gap: 16px;
+      animation: fadeIn .18s ease both;
+    }
+    @keyframes fadeIn{ from{opacity:.65; transform: translateY(6px)} to{opacity:1; transform: translateY(0)} }
+
+    .slide::before{
+      content:"";
+      position:absolute; inset:-140px -140px auto auto;
+      width: 520px; height: 520px;
+      background: radial-gradient(circle at 30% 30%, rgba(124,58,237,.22), transparent 55%),
+                  radial-gradient(circle at 60% 60%, rgba(6,182,212,.18), transparent 52%),
+                  radial-gradient(circle at 40% 80%, rgba(34,197,94,.12), transparent 58%);
+      opacity:.9; pointer-events:none;
+      transform: rotate(12deg);
+    }
+
+    .header{
+      display:flex; gap: 16px;
+      align-items:flex-start; justify-content:space-between;
+      flex-wrap:wrap;
+      z-index:1;
+    }
+    .header .titles{ min-width: min(760px, 100%); max-width: 100%; }
+    .header h2{
+      margin:0;
+      font-size: var(--h2);
+      letter-spacing: -.35px;
+      line-height: 1.10;
+    }
+    .header p{
+      margin: 10px 0 0;
+      font-size: var(--sub);
+      color: var(--muted);
+      line-height: 1.55;
+      max-width: 86ch;
+    }
+
+    .badgeRow{ display:flex; gap: 8px; flex-wrap:wrap; align-items:center; z-index:1; }
+    .badge{
+      padding: 7px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--stroke);
+      background: rgba(255,255,255,.06);
+      font-size: 12px;
+      color: var(--muted);
+      display:flex; align-items:center; gap:8px;
+    }
+    .dot{ width:10px;height:10px;border-radius:50%; box-shadow:none; }
+
+    .content{
+      display:grid;
+      grid-template-columns: 1.18fr .92fr;
+      gap: 16px;
+      align-items:start;
+      z-index:1;
+      flex:1;
+    }
+
+    .panel{
+      border-radius: var(--radius);
+      border: 1px solid var(--stroke);
+      background: rgba(255,255,255,.05);
+      padding: 16px;
+    }
+
+    .rightStack{ display:grid; gap: 12px; }
+
+    .callout{
+      border-radius: var(--radius);
+      border: 1px solid rgba(34,197,94,.25);
+      background: linear-gradient(135deg, rgba(34,197,94,.14), rgba(6,182,212,.08));
+      padding: 16px;
+    }
+    .callout h3{ margin:0 0 10px; font-size: 15px; letter-spacing:.2px; }
+    .list{
+      margin:0; padding-left: 18px;
+      color: var(--muted);
+      font-size: var(--list);
+      line-height: 1.65;
+    }
+
+    .kv{ display:grid; gap: 8px; }
+    .kv .row{
+      display:flex; justify-content:space-between; gap: 12px;
+      padding: 9px 12px;        /* was 12px 14px */
+      border-radius: 12px;      /* slightly tighter */
+      border: 1px solid var(--stroke);
+      background: rgba(255,255,255,.04);
+      font-size: var(--kv);
+    }
+    .kv .row .k{ color: var(--muted) }
+    .kv .row .v{ color: var(--text); font-weight: 650; }
+
+    .panel > div[style*="margin-bottom:12px"]{
+      margin-bottom: 8px !important;
+    }
+
+    /* Left: stack cards */
+    .stackCard{
+      border-radius: 16px;
+      border:1px solid var(--stroke);
+      background: rgba(255,255,255,.04);
+      padding: 14px;
+      position:relative;
+      overflow:hidden;
+      display:flex;
+      gap: 10px;
+      align-items:flex-start;
+    }
+    .stackCard::after{
+      content:"";
+      position:absolute; inset:auto -40px -60px auto;
+      width:220px; height:220px;
+      background: radial-gradient(circle at 30% 30%, rgba(124,58,237,.18), transparent 60%);
+      transform: rotate(10deg);
+      pointer-events:none;
+      opacity:.9;
+    }
+    .icon{
+      width:36px;height:36px;border-radius:14px;
+      background: rgba(255,255,255,.08);
+      border: 1px solid var(--stroke);
+      display:grid;place-items:center;
+      flex: 0 0 auto;
+    }
+    .stackCard h4{ margin:0; font-size: var(--cardTitle); letter-spacing:.15px; }
+    .stackCard p{ margin: 6px 0 0; font-size: var(--cardBody); color: var(--muted); line-height: 1.5; }
+
+    /* Left: cards grid (2-up) */
+    .cards{
+      display:grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .card{
+      border-radius: 16px;
+      border: 1px solid var(--stroke);
+      background: rgba(255,255,255,.055);
+      padding: 14px;
+      min-height: 112px;
+      display:flex; gap: 10px;
+      align-items:flex-start;
+    }
+    .card h4{ margin:0; font-size: var(--cardTitle); letter-spacing:.15px; }
+    .card p{ margin: 6px 0 0; font-size: var(--cardBody); color: var(--muted); line-height: 1.5; }
+
+    /* Left: diagram layers */
+    .layerBox{
+      border-radius: 16px;
+      border:1px solid var(--stroke);
+      background: rgba(255,255,255,.04);
+      padding: 14px;
+      display:flex; gap: 10px;
+      align-items:flex-start;
+      position:relative;
+      overflow:hidden;
+    }
+    .layerBox .name{ font-weight:900; letter-spacing:.2px; }
+    .layerBox .desc{ color: var(--muted); font-size: var(--cardBody); margin-top:4px; line-height:1.5; }
+
+    /* Left: two-column grid */
+    .grid2{
+      display:grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .gridItem{
+      border-radius:16px;
+      border:1px solid var(--stroke);
+      background: rgba(255,255,255,.04);
+      padding: 12px;
+      display:flex;
+      gap:10px;
+      align-items:flex-start;
+    }
+    .gridItem .k{ font-weight:900; font-size: var(--cardBody); }
+    .gridItem .v{ color: var(--muted); font-size: calc(var(--cardBody) - 0.5px); margin-top:3px; line-height:1.4; }
+
+    /* Left: image panel */
+    .imagePanel{
+      border-radius: 20px;
+      border: 1px solid var(--stroke);
+      background: rgba(255,255,255,.045);
+      overflow: hidden;
+      min-height: 100%;
+      display:flex;
+      flex-direction:column;
+    }
+    .imageFrame{
+      position: relative;
+      min-height: 420px;
+      flex: 1;
+      background:
+        linear-gradient(180deg, rgba(7, 12, 26, .10), rgba(7, 12, 26, .55)),
+        radial-gradient(circle at 20% 15%, rgba(10, 132, 255, .22), transparent 40%),
+        radial-gradient(circle at 78% 18%, rgba(32, 201, 151, .16), transparent 36%),
+        radial-gradient(circle at 50% 82%, rgba(255, 184, 0, .14), transparent 38%),
+        linear-gradient(135deg, rgba(20, 30, 48, .92), rgba(11, 16, 32, .98));
+      background-size: cover;
+      background-position: center;
+      display:flex;
+      align-items:flex-end;
+    }
+    .imageFrame.hasImage{
+      background-blend-mode: multiply, normal, normal, normal, normal;
+    }
+    .imageFrame::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:
+        linear-gradient(180deg, rgba(4, 8, 18, 0) 0%, rgba(4, 8, 18, .18) 40%, rgba(4, 8, 18, .72) 100%);
+      pointer-events:none;
+    }
+    .imageOverlay{
+      position: relative;
+      z-index:1;
+      padding: 22px;
+      width:100%;
+      display:grid;
+      gap: 12px;
+      color: rgba(255,255,255,.94);
+    }
+    .imageKicker{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      width: fit-content;
+      border: 1px solid rgba(255,255,255,.16);
+      background: rgba(255,255,255,.08);
+      font-size: 11px;
+      letter-spacing: .2px;
+      color: rgba(255,255,255,.88);
+      text-transform: uppercase;
+    }
+    .imageTitle{
+      margin:0;
+      max-width: 18ch;
+      font-size: clamp(26px, 2.3vw + 12px, 40px);
+      line-height: 1.05;
+      letter-spacing: -.45px;
+      color: rgba(255,255,255,.96);
+      text-shadow: 0 10px 30px rgba(0,0,0,.28);
+    }
+    .imagePrompt{
+      max-width: 58ch;
+      color: rgba(255,255,255,.82);
+      font-size: 14px;
+      line-height: 1.5;
+      text-shadow: 0 8px 24px rgba(0,0,0,.22);
+    }
+    .imageMeta{
+      padding: 14px 16px 16px;
+      display:grid;
+      gap: 10px;
+      background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+      border-top: 1px solid var(--stroke);
+    }
+    .imageCaption{
+      margin:0;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+    .imageTags{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+    }
+    .imageTag{
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--stroke);
+      background: rgba(255,255,255,.05);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* Divider slide */
+    .divider{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:left;
+    }
+    .dividerInner{
+      width:min(100%, 960px);
+      border-radius: calc(var(--radius) + 10px);
+      border: 1px solid var(--stroke);
+      background: linear-gradient(135deg, rgba(124,58,237,.18), rgba(6,182,212,.10));
+      box-shadow: var(--shadow);
+      padding: calc(var(--slidePad) + 10px);
+      position:relative;
+      overflow:hidden;
+    }
+    .dividerInner::before{
+      content:"";
+      position:absolute;
+      inset:-160px -220px auto auto;
+      width:520px; height:520px;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.20), transparent 60%);
+      transform: rotate(12deg);
+      pointer-events:none;
+    }
+    .dividerTitle{
+      font-size: clamp(30px, 3.4vw + 12px, 64px);
+      font-weight: 900;
+      letter-spacing: -.6px;
+      line-height: 1.05;
+      margin:0;
+    }
+    .dividerSub{
+      margin: 14px 0 0;
+      font-size: var(--sub);
+      color: var(--muted);
+      line-height: 1.6;
+      max-width: 70ch;
+    }
+    .dividerChips{
+      margin-top: 18px;
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+    .dividerChip{
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--stroke);
+      background: rgba(255,255,255,.08);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 650;
+      display:flex;
+      gap:8px;
+      align-items:center;
+    }
+    .dividerChip .dot{ width:10px;height:10px;border-radius:50%; }
+
+    .footerNote{
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--muted2);
+      display:flex;
+      justify-content:space-between;
+      gap: 10px;
+      flex-wrap:wrap;
+      z-index:1;
+    }
+    body.presenter .footerNote{ display:none; }
+
+    /* Presenter floating controls */
+    .presenterBar{
+      position: fixed;
+      bottom: 16px;
+      left: calc((100vw + var(--sidebarW)) / 2);
+      transform: translateX(-50%);
+      z-index: 1000;
+      display:flex;
+      gap: 10px;
+      align-items:center;
+    }
+    body.sidebar-collapsed .presenterBar{
+      left: calc((100vw + var(--sidebarCollapsedW)) / 2);
+    }
+    body.presenter .presenterBar{
+      left: 50%;
+    }
+    .pbtn{
+      cursor:pointer;
+      border-radius: 14px;
+      border: 1px solid var(--stroke);
+      background: rgba(255,255,255,.08);
+      backdrop-filter: blur(12px);
+      padding: 10px 12px;
+      color: var(--text);
+      display:flex; align-items:center; gap:8px;
+      box-shadow: var(--shadow);
+      user-select:none;
+      transition: transform .12s ease, background .12s ease;
+    }
+    .pbtn:hover{ transform: translateY(-1px); background: rgba(255,255,255,.12); }
+    .pbtn.secondary{ background: rgba(255,255,255,.06); color: var(--muted); }
+    .pbtn small{ color: var(--muted2); font-weight: 650; }
+
+    /* Mobile drawer */
+    .hamburger{ display:none; }
+    .overlay{ display:none; }
+
+    @media (max-width: 900px){
+      body{ overflow:auto; }
+      .app{ grid-template-columns: 1fr; }
+      body.presenter .sidebar{ display:block; } /* presenter on mobile uses drawer */
+      body.presenter .app{ grid-template-columns: 1fr; }
+
+      .sidebar{
+        position: fixed;
+        top:0; left:0; bottom:0;
+        width: min(92vw, var(--sidebarW));
+        transform: translateX(-105%);
+        transition: transform .18s ease;
+        z-index: 50;
+      }
+      .sidebar.open{ transform: translateX(0); }
+
+      .overlay{
+        display:block;
+        position: fixed; inset:0;
+        background: rgba(0,0,0,.45);
+        z-index: 40;
+        opacity: 0;
+        pointer-events:none;
+        transition: opacity .18s ease;
+      }
+      .overlay.show{ opacity: 1; pointer-events:auto; }
+
+      .main{ padding: 16px 14px; }
+      .content{ grid-template-columns: 1fr; }
+      .cards{ grid-template-columns: 1fr; }
+      .grid2{ grid-template-columns: 1fr; }
+      .slide{ min-height: 820px; padding: 20px; }
+
+      .hamburger{
+        display:inline-flex;
+        position: fixed;
+        left: 14px;
+        top: 14px;
+        z-index: 60;
+        cursor:pointer;
+        border-radius: 14px;
+        border: 1px solid var(--stroke);
+        background: rgba(255,255,255,.08);
+        backdrop-filter: blur(10px);
+        padding: 10px 12px;
+        color: var(--text);
+        box-shadow: var(--shadow);
+        gap:8px;
+        align-items:center;
+      }
+
+      /* disable collapsed mode on mobile */
+      body.sidebar-collapsed .brandText{ display:block; }
+      body.sidebar-collapsed .nav .t{ display:flex; }
+      body.sidebar-collapsed .sidebar .hint{ display:flex; }
+
+      .presenterBar{ bottom: 12px; left: 50%; }
+      body.sidebar-collapsed .presenterBar{ left: 50%; }
+    }
+
+    :focus-visible{
+      outline: 3px solid rgba(124,58,237,.55);
+      outline-offset: 3px;
+      border-radius: 12px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="overlay" id="overlay" aria-hidden="true"></div>
+
+  <button class="hamburger" id="hamburger" aria-label="Open navigation">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </svg>
+    Menu
+  </button>
+
+  <div class="presenterBar" aria-label="Presenter controls">
+    <button class="pbtn secondary" id="prevBtn" title="Previous (← / K)">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Prev
+    </button>
+    <button class="pbtn secondary" id="nextBtn" title="Next (→ / J)">
+      Next
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+    <button class="pbtn" id="presenterToggle" title="Toggle Presenter Mode (P)">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M4 6h16M4 12h10M4 18h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+      Presenter
+      <small id="presenterState">OFF</small>
+    </button>
+  </div>
+
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="Slide navigation">
+      <div class="brand">
+        <div class="brandLeft">
+          <div class="logo" aria-hidden="true">
+            <span class="monogram">HT</span>
+          </div>
+          <div class="brandText">
+            <h1>HTML Presentation Template</h1>
+            <p>Edit `slides.json` or load another deck with `?data=slides.example.json`.</p>
+          </div>
+        </div>
+
+        <button class="collapseBtn" id="collapseBtn" aria-label="Collapse sidebar" title="Collapse sidebar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <nav class="nav" id="nav"></nav>
+
+      <div class="hint">
+        <div style="display:flex; gap:6px; flex-wrap:wrap">
+          <span class="chip">← →</span>
+          <span class="chip">J / K</span>
+          <span class="chip">P</span>
+          <span class="chip">Ctrl/Cmd+B</span>
+        </div>
+        <span class="chip" id="progressChip">1 / N</span>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="deck">
+        <section class="slide" id="slide" aria-live="polite"></section>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // ============================================================
+    // Config: JSON deck source and section dividers
+    // ============================================================
+    const SHOW_DIVIDERS = true;
+    const DEFAULT_SLIDE_SOURCE = new URLSearchParams(location.search).get("data") || "slides.json";
+    let slides = [];
+
+    // ------------------------- Elements -------------------------
+    const navEl = document.getElementById("nav");
+    const slideEl = document.getElementById("slide");
+    const progressChip = document.getElementById("progressChip");
+    const brandTitleEl = document.querySelector(".brandText h1");
+    const brandSubtitleEl = document.querySelector(".brandText p");
+
+    const sidebar = document.getElementById("sidebar");
+    const overlay = document.getElementById("overlay");
+    const hamburger = document.getElementById("hamburger");
+
+    const collapseBtn = document.getElementById("collapseBtn");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+
+    const presenterToggle = document.getElementById("presenterToggle");
+    const presenterState = document.getElementById("presenterState");
+
+    const COLLAPSE_KEY = "templateDeck.sidebarCollapsed";
+    const PRESENTER_KEY = "templateDeck.presenterMode";
+
+    // ------------------------- Sidebar collapse (desktop) -------------------------
+    function setCollapsed(collapsed){
+      const isMobile = window.matchMedia("(max-width: 900px)").matches;
+      if (isMobile) return;
+      if (document.body.classList.contains("presenter")) return;
+      document.body.classList.toggle("sidebar-collapsed", collapsed);
+      collapseBtn.setAttribute("aria-label", collapsed ? "Expand sidebar" : "Collapse sidebar");
+      collapseBtn.title = collapsed ? "Expand sidebar" : "Collapse sidebar";
+      collapseBtn.innerHTML = collapsed
+        ? `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+             <path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+           </svg>`
+        : `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+             <path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+           </svg>`;
+      localStorage.setItem(COLLAPSE_KEY, collapsed ? "1" : "0");
+    }
+    function toggleCollapsed(){ setCollapsed(!document.body.classList.contains("sidebar-collapsed")); }
+    collapseBtn.addEventListener("click", toggleCollapsed);
+
+    // ------------------------- Presenter mode -------------------------
+    function setPresenterMode(on){
+      document.body.classList.toggle("presenter", on);
+      presenterState.textContent = on ? "ON" : "OFF";
+      presenterState.style.color = on ? "var(--b)" : "var(--muted2)";
+      localStorage.setItem(PRESENTER_KEY, on ? "1" : "0");
+      if(on) document.body.classList.remove("sidebar-collapsed");
+      else {
+        const isMobile = window.matchMedia("(max-width: 900px)").matches;
+        if (!isMobile){
+          const saved = localStorage.getItem(COLLAPSE_KEY);
+          setCollapsed(saved === "1");
+        }
+      }
+    }
+    function togglePresenter(){ setPresenterMode(!document.body.classList.contains("presenter")); }
+    presenterToggle.addEventListener("click", togglePresenter);
+
+    (function initPresenter(){
+      const url = new URL(window.location.href);
+      if (url.searchParams.get("presenter") === "1") return setPresenterMode(true);
+      const saved = localStorage.getItem(PRESENTER_KEY);
+      setPresenterMode(saved === "1");
+    })();
+
+    (function restoreCollapsed(){
+      const isMobile = window.matchMedia("(max-width: 900px)").matches;
+      if (isMobile) return;
+      const saved = localStorage.getItem(COLLAPSE_KEY);
+      if (!document.body.classList.contains("presenter")) setCollapsed(saved === "1");
+    })();
+
+    window.addEventListener("resize", () => {
+      const isMobile = window.matchMedia("(max-width: 900px)").matches;
+      if (isMobile) document.body.classList.remove("sidebar-collapsed");
+      else if (!document.body.classList.contains("presenter")){
+        const saved = localStorage.getItem(COLLAPSE_KEY);
+        setCollapsed(saved === "1");
+      }
+    });
+
+    // ------------------------- Build nav -------------------------
+    function buildNav(){
+      navEl.innerHTML = "";
+      slides.forEach((s, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.dataset.idx = idx;
+        btn.setAttribute("aria-current", "false");
+
+        const navTitle = s.type === "divider" ? `— ${s.title}` : s.title;
+        const navSub = s.type === "divider" ? "Section divider" : s.subtitle;
+
+        btn.innerHTML = `
+          <div class="k">${idx+1}</div>
+          <div class="t">
+            <div class="title">${escapeHtml(navTitle)}</div>
+            <div class="sub">${escapeHtml(navSub || "")}</div>
+          </div>
+        `;
+        btn.addEventListener("click", () => go(idx, {closeSidebar:true}));
+        navEl.appendChild(btn);
+      });
+    }
+
+    function renderStatus(title, message){
+      slideEl.classList.remove("divider");
+      slideEl.innerHTML = `
+        <div class="header">
+          <div class="titles">
+            <h2>${escapeHtml(title)}</h2>
+            <p>${escapeHtml(message)}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    // ------------------------- Rendering -------------------------
+    function renderBadges(badges){
+      if(!badges?.length) return "";
+      return `
+        <div class="badgeRow">
+          ${badges.map(b => `
+            <span class="badge">
+              <span class="dot" style="background:${b.color};"></span>
+              ${escapeHtml(b.label)}
+            </span>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function renderLeft(left){
+      if(!left) return "";
+
+      if(left.type === "stack"){
+        return `
+          <div class="panel">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;">
+              <strong style="font-size:13px; color:var(--text)">${escapeHtml(left.headline||"")}</strong>
+              <span class="chip">Model</span>
+            </div>
+            <div style="display:grid; gap:10px;">
+	              ${left.items.map((it) => `
+	                <div class="stackCard" style="border-color: color-mix(in srgb, ${it.tone} 35%, var(--stroke));">
+	                  <div class="icon" style="background: color-mix(in srgb, ${it.tone} 18%, rgba(255,255,255,.06)); border-color: color-mix(in srgb, ${it.tone} 30%, var(--stroke));" aria-hidden="true">
+	                    ${resolveIcon(it.icon)}
+	                  </div>
+                  <div>
+                    <h4>${escapeHtml(it.title)}</h4>
+                    <p>${escapeHtml(it.text)}</p>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      }
+
+      if(left.type === "cards"){
+        return `
+          <div class="panel">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;">
+              <strong style="font-size:13px; color:var(--text)">${escapeHtml(left.headline||"")}</strong>
+              <span class="chip">Cards</span>
+            </div>
+            <div class="cards">
+	              ${left.cards.map(c => `
+	                <div class="card">
+	                  <div class="icon" aria-hidden="true">${resolveIcon(c.icon)}</div>
+                  <div>
+                    <h4>${escapeHtml(c.title)}</h4>
+                    <p>${escapeHtml(c.text)}</p>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      }
+
+      if(left.type === "diagram"){
+        return `
+          <div class="panel">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;">
+              <strong style="font-size:13px; color:var(--text)">${escapeHtml(left.headline||"")}</strong>
+              <span class="chip">Model</span>
+            </div>
+            <div style="display:grid; gap:10px;">
+	              ${left.layers.map((l, i) => `
+	                <div class="layerBox" style="border-color: color-mix(in srgb, ${l.tone} 35%, var(--stroke));">
+	                  <div class="icon" style="background: color-mix(in srgb, ${l.tone} 18%, rgba(255,255,255,.06)); border-color: color-mix(in srgb, ${l.tone} 30%, var(--stroke));" aria-hidden="true">
+	                    ${resolveIcon(l.icon || (i===0 ? "star" : i===1 ? "settings" : "ban"))}
+	                  </div>
+                  <div>
+                    <div class="name">${escapeHtml(l.name)}</div>
+                    <div class="desc">${escapeHtml(l.desc)}</div>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      }
+
+      if(left.type === "grid"){
+        return `
+          <div class="panel">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;">
+              <strong style="font-size:13px; color:var(--text)">${escapeHtml(left.headline||"")}</strong>
+              <span class="chip">Grid</span>
+            </div>
+            <div class="grid2">
+	              ${left.items.map(it => `
+	                <div class="gridItem">
+	                  <div class="icon" aria-hidden="true">${resolveIcon(it.icon)}</div>
+                  <div>
+                    <div class="k">${escapeHtml(it.k)}</div>
+                    <div class="v">${escapeHtml(it.v)}</div>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      }
+
+      if(left.type === "image"){
+        const hasImage = !!left.src;
+        const bgStyle = hasImage
+          ? `background-image:
+              linear-gradient(180deg, rgba(7, 12, 26, .14), rgba(7, 12, 26, .58)),
+              url('${String(left.src).replaceAll("'", "%27")}');`
+          : "";
+        return `
+          <div class="imagePanel">
+            <div class="imageFrame${hasImage ? " hasImage" : ""}" style="${bgStyle}">
+              <div class="imageOverlay">
+                ${left.kicker ? `<div class="imageKicker" style="color: rgba(255,255,255,.88)">${escapeHtml(left.kicker)}</div>` : ""}
+                ${left.title ? `<h3 class="imageTitle" style="color: rgba(255,255,255,.96); text-shadow: 0 10px 30px rgba(0,0,0,.28);">${escapeHtml(left.title)}</h3>` : ""}
+                ${left.prompt ? `<div class="imagePrompt" style="color: rgba(255,255,255,.82)">${escapeHtml(left.prompt)}</div>` : ""}
+              </div>
+            </div>
+            <div class="imageMeta">
+              ${left.caption ? `<p class="imageCaption">${escapeHtml(left.caption)}</p>` : ""}
+              ${(left.tags || []).length ? `
+                <div class="imageTags">
+                  ${(left.tags || []).map(tag => `<span class="imageTag">${escapeHtml(tag)}</span>`).join("")}
+                </div>
+              ` : ""}
+            </div>
+          </div>
+        `;
+      }
+
+      if(left.type === "timeline"){
+        return `
+          <div class="panel">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;">
+              <strong style="font-size:13px; color:var(--text)">${escapeHtml(left.headline||"")}</strong>
+              <span class="chip">Timeline</span>
+            </div>
+            <div style="display:grid; gap:10px;">
+	              ${left.steps.map((st, i) => `
+	                <div class="stackCard" style="border-color: color-mix(in srgb, ${st.tone} 35%, var(--stroke));">
+	                  <div class="icon" style="background: color-mix(in srgb, ${st.tone} 18%, rgba(255,255,255,.06)); border-color: color-mix(in srgb, ${st.tone} 30%, var(--stroke));" aria-hidden="true">
+	                    ${resolveIcon(st.icon || (i===0 ? "clipboard" : i===1 ? "tool" : "repeat"))}
+	                  </div>
+                  <div>
+                    <h4>${escapeHtml(st.t)}</h4>
+                    <p>${escapeHtml(st.d)}</p>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      }
+
+      if (left.type === "roadmap"){
+        return `
+          <div class="panel">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;">
+              <strong style="font-size:13px; color:var(--text)">${escapeHtml(left.headline||"")}</strong>
+              <span class="chip">Roadmap</span>
+            </div>
+
+            <div style="display:grid; gap:10px;">
+	              ${left.phases.map((ph) => `
+	                <div class="stackCard" style="border-color: color-mix(in srgb, ${ph.tone} 35%, var(--stroke));">
+	                  <div class="icon" style="background: color-mix(in srgb, ${ph.tone} 18%, rgba(255,255,255,.06)); border-color: color-mix(in srgb, ${ph.tone} 30%, var(--stroke));" aria-hidden="true">
+	                    ${resolveIcon(ph.icon || "clipboard")}
+	                  </div>
+                  <div style="width:100%">
+                    <h4>${escapeHtml(ph.t)}</h4>
+
+                    <p style="margin-top:6px">
+                      <b>Outcomes:</b> ${escapeHtml(ph.outcomes.join(" • "))}
+                    </p>
+
+                    <p style="margin-top:6px">
+                      <b>Deliverables:</b> ${escapeHtml(ph.deliverables.join(" • "))}
+                    </p>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      }
+
+      return "";
+    }
+
+    function renderRightBlock(right){
+      if(!right) return "";
+
+      if(right.type === "kv"){
+        return `
+          <div class="panel">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;">
+              <strong style="font-size:13px; color:var(--text)">${escapeHtml(right.title || "Signals")}</strong>
+              <span class="chip">Signals</span>
+            </div>
+            <div class="kv">
+              ${right.rows.map(r => `
+                <div class="row">
+                  <span class="k">${escapeHtml(r.k)}</span>
+                  <span class="v">${escapeHtml(r.v)}</span>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      }
+      
+      if (right.type === "callout") {
+        const toneClass = right.tone ? ` ${right.tone}` : "";
+
+        // Two-column grid variant
+        if (right.variant === "tw-grid") {
+          const items = (right.items || []).map(it => {
+            const parts = String(it.k || "").split("—");
+            const abbr = (parts[0] || "").trim();              // e.g. "T"
+            const label = (parts[1] || it.k || "").trim();     // e.g. "Transportation"
+              return `
+                <div class="twItem">
+                  <div class="twHead">
+                    <span class="twBadge">${escapeHtml(abbr)}</span>
+                    <div class="twK">${escapeHtml(label)}</div>
+                  </div>
+                  <div class="twV">${escapeHtml(it.v)}</div>
+                </div>
+              `;
+          }).join("");
+
+          return `
+            <div class="callout${toneClass}">
+              <h3>${escapeHtml(right.title || "")}</h3>
+              <div class="twGrid">${items}</div>
+            </div>
+          `;
+        }
+        // Chips variant
+        if (right.variant === "chips") {
+          const rows = (right.chipRows || []).map(r => `
+            <div class="calloutChipRow">
+              <div class="calloutChipLabel">${escapeHtml(r.label)}:</div>
+              <div class="calloutChipWrap">
+                ${(r.chips || []).map(ch => `<span class="calloutChip">${escapeHtml(ch)}</span>`).join("")}
+              </div>
+            </div>
+          `).join("");
+
+          return `
+            <div class="callout${toneClass}">
+              <h3>${escapeHtml(right.title || "")}</h3>
+              <div class="calloutChips">${rows}</div>
+            </div>
+          `;
+        }
+
+        // Default bullets variant
+        return `
+          <div class="callout${toneClass}">
+            <h3>${escapeHtml(right.title || "We do")}</h3>
+            <ul class="list">
+              ${(right.bullets || []).map(b => `<li>${escapeHtml(b)}</li>`).join("")}
+            </ul>
+          </div>
+        `;
+      }
+      return "";
+    }
+
+    function renderRight(right){
+      if(!right) return "";
+      const blocks = Array.isArray(right) ? right : [right];
+      return `<div class="rightStack">${blocks.map(renderRightBlock).join("")}</div>`;
+    }
+
+    function renderDivider(s){
+      const chips = (s.chips || []).map(ch => `
+        <span class="dividerChip"><span class="dot" style="background:${ch.color};"></span>${escapeHtml(ch.label)}</span>
+      `).join("");
+
+      slideEl.classList.add("divider");
+
+      slideEl.innerHTML = `
+        <div class="dividerInner">
+          <h2 class="dividerTitle">${escapeHtml(s.title)}</h2>
+          <p class="dividerSub">${escapeHtml(s.subtitle || "")}</p>
+          <div class="dividerChips">${chips}</div>
+        </div>
+      `;
+    }
+
+    function render(idx){
+      if (!slides.length) {
+        progressChip.textContent = "0 / 0";
+        prevBtn.disabled = true;
+        nextBtn.disabled = true;
+        prevBtn.style.opacity = .6;
+        nextBtn.style.opacity = .6;
+        return renderStatus("No slides loaded", "Add a JSON deck next to this file or load one with ?data=your-file.json.");
+      }
+
+      const s = slides[idx];
+      progressChip.textContent = `${idx+1} / ${slides.length}`;
+      Array.from(navEl.querySelectorAll("button")).forEach((b, i) => b.setAttribute("aria-current", i === idx ? "true" : "false"));
+
+      prevBtn.disabled = idx === 0;
+      nextBtn.disabled = idx === slides.length - 1;
+      prevBtn.style.opacity = prevBtn.disabled ? .6 : 1;
+      nextBtn.style.opacity = nextBtn.disabled ? .6 : 1;
+
+      // Divider
+      slideEl.classList.remove("divider");
+      if (s.type === "divider") return renderDivider(s);
+
+      slideEl.innerHTML = `
+        <div class="header">
+          <div class="titles">
+            <h2>${escapeHtml(s.title)}</h2>
+            <p>${escapeHtml(s.subtitle)}</p>
+          </div>
+          ${renderBadges(s.badges)}
+        </div>
+
+        <div class="content">
+          ${renderLeft(s.left)}
+          ${renderRight(s.right)}
+        </div>
+
+        <div class="footerNote">
+          <span>${escapeHtml(s.foot || "")}</span>
+          <span class="chip">#${escapeHtml(s.id)}</span>
+        </div>
+      `;
+    }
+
+    // ------------------------- Navigation -------------------------
+    function currentIndexFromHash(){
+      const h = (location.hash || "").replace("#", "");
+      if(!h) return 0;
+      const i = slides.findIndex(s => s.id === h);
+      return i >= 0 ? i : 0;
+    }
+
+    function go(idx, opts = {}){
+      if (!slides.length) {
+        return;
+      }
+      const safe = Math.max(0, Math.min(slides.length - 1, idx));
+      const id = slides[safe].id;
+      if(location.hash.replace("#","") !== id) history.replaceState(null, "", "#" + id);
+      render(safe);
+      if(opts.closeSidebar) closeSidebar();
+      document.querySelector(".main")?.scrollTo?.({ top: 0, behavior: "smooth" });
+    }
+
+    function next(){ go(currentIndexFromHash() + 1); }
+    function prev(){ go(currentIndexFromHash() - 1); }
+
+    prevBtn.addEventListener("click", prev);
+    nextBtn.addEventListener("click", next);
+    window.addEventListener("hashchange", () => go(currentIndexFromHash()));
+
+    window.addEventListener("keydown", (e) => {
+      const tag = (document.activeElement?.tagName || "").toLowerCase();
+      if(tag === "input" || tag === "textarea") return;
+
+      if(e.key === "ArrowRight" || e.key.toLowerCase() === "j") next();
+      if(e.key === "ArrowLeft" || e.key.toLowerCase() === "k") prev();
+
+      if(e.key.toLowerCase() === "p") togglePresenter();
+
+      if((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "b"){
+        e.preventDefault();
+        toggleCollapsed();
+      }
+
+      if(e.key === "Escape") closeSidebar();
+    });
+
+    // Mobile drawer
+    function openSidebar(){
+      sidebar.classList.add("open");
+      overlay.classList.add("show");
+      overlay.setAttribute("aria-hidden", "false");
+    }
+    function closeSidebar(){
+      sidebar.classList.remove("open");
+      overlay.classList.remove("show");
+      overlay.setAttribute("aria-hidden", "true");
+    }
+    hamburger?.addEventListener("click", openSidebar);
+    overlay?.addEventListener("click", closeSidebar);
+
+    function escapeHtml(str){
+      return String(str ?? "")
+        .replaceAll("&","&amp;")
+        .replaceAll("<","&lt;")
+        .replaceAll(">","&gt;")
+        .replaceAll('"',"&quot;")
+        .replaceAll("'","&#039;");
+    }
+
+    // ------------------------- Icons -------------------------
+    function iconBase(path){
+      return `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">${path}</svg>`;
+    }
+    function iconTarget(){ return iconBase(`<path d="M12 3v3m0 12v3M3 12h3m12 0h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M12 8a4 4 0 100 8 4 4 0 000-8z" stroke="currentColor" stroke-width="1.8"/>`); }
+    function iconTrend(){ return iconBase(`<path d="M4 16l6-6 4 4 6-6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 8V4h-4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>`); }
+    function iconActivity(){ return iconBase(`<path d="M4 13h3l2-6 4 12 2-6h5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>`); }
+    function iconShield(){ return iconBase(`<path d="M12 3l7 4v6c0 5-3 8-7 9-4-1-7-4-7-9V7l7-4z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>`); }
+    function iconCheck(){ return iconBase(`<path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>`); }
+    function iconLock(){ return iconBase(`<path d="M7 11V8a5 5 0 0110 0v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M7 11h10v10H7V11z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>`); }
+    function iconLayers(){ return iconBase(`<path d="M12 2l9 5-9 5-9-5 9-5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M3 12l9 5 9-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 17l9 5 9-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>`); }
+    function iconUsers(){ return iconBase(`<path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M9 11a4 4 0 100-8 4 4 0 000 8z" stroke="currentColor" stroke-width="1.8"/><path d="M22 21v-2a4 4 0 00-3-3.87" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M16 3.13a4 4 0 010 7.75" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>`); }
+    function iconFlag(){ return iconBase(`<path d="M6 3v18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M6 4h12l-2 4 2 4H6" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>`); }
+    function iconShuffle(){ return iconBase(`<path d="M16 3h5v5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M4 20l6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M16 3l-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M16 21h5v-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M10 14l6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>`); }
+    function iconInbox(){ return iconBase(`<path d="M4 4h16v12H4V4z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 12h4l2 3h4l2-3h4" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 20v-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>`); }
+    function iconEye(){ return iconBase(`<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 15a3 3 0 100-6 3 3 0 000 6z" stroke="currentColor" stroke-width="1.8"/>`); }
+    function iconRoad(){ return iconBase(`<path d="M8 22l2-20h4l2 20" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 6v4m0 4v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>`); }
+    function iconMapPin(){ return iconBase(`<path d="M12 21s7-4.35 7-11a7 7 0 10-14 0c0 6.65 7 11 7 11z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 10a2 2 0 100-4 2 2 0 000 4z" stroke="currentColor" stroke-width="1.8"/>`); }
+    function iconRefresh(){ return iconBase(`<path d="M21 12a9 9 0 10-3.2 6.9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M21 12v-6h-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>`); }
+    function iconRepeat(){ return iconBase(`<path d="M17 1l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 11V9a4 4 0 014-4h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M7 23l-4-4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 13v2a4 4 0 01-4 4H3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>`); }
+    function iconTool(){ return iconBase(`<path d="M14.7 6.3a4 4 0 01-5.6 5.6L3 18l3 3 6.1-6.1a4 4 0 005.6-5.6l-3 3-2-2 3-3z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>`); }
+    function iconClock(){ return iconBase(`<path d="M12 22a10 10 0 100-20 10 10 0 000 20z" stroke="currentColor" stroke-width="1.8"/><path d="M12 6v6l4 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>`); }
+    function iconBox(){ return iconBase(`<path d="M21 8l-9-5-9 5 9 5 9-5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M3 8v8l9 5 9-5V8" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>`); }
+    function iconScissors(){ return iconBase(`<path d="M4 8l16 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M4 16l16-8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M6.5 6.5a2.5 2.5 0 11-3.5 3.5 2.5 2.5 0 013.5-3.5z" stroke="currentColor" stroke-width="1.8"/><path d="M6.5 14a2.5 2.5 0 11-3.5 3.5A2.5 2.5 0 016.5 14z" stroke="currentColor" stroke-width="1.8"/>`); }
+    function iconBug(){ return iconBase(`<path d="M9 9h6v6H9V9z" stroke="currentColor" stroke-width="1.8"/><path d="M9 5l-2-2M15 5l2-2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M4 13h5M15 13h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M7 20l2-2M17 20l-2-2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M12 9V7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>`); }
+    function iconGraduation(){ return iconBase(`<path d="M12 3l10 5-10 5L2 8l10-5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M6 10v6c0 2 3 4 6 4s6-2 6-4v-6" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>`); }
+    function iconStar(){ return iconBase(`<path d="M12 2l2.6 6.5L21 9l-5 4.2L17 20l-5-3-5 3 1-6.8L3 9l6.4-.5L12 2z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>`); }
+    function iconSettings(){ return iconBase(`<path d="M12 15.5a3.5 3.5 0 100-7 3.5 3.5 0 000 7z" stroke="currentColor" stroke-width="1.8"/><path d="M19.4 15a7.8 7.8 0 00.1-2l2-1.5-2-3.5-2.4.7a7.7 7.7 0 00-1.7-1l-.3-2.5H11l-.3 2.5a7.7 7.7 0 00-1.7 1L6.6 8l-2 3.5 2 1.5a7.8 7.8 0 00.1 2l-2 1.5 2 3.5 2.4-.7a7.7 7.7 0 001.7 1l.3 2.5h4l.3-2.5a7.7 7.7 0 001.7-1l2.4.7 2-3.5-2-1.5z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>`); }
+    function iconBan(){ return iconBase(`<path d="M12 22a10 10 0 100-20 10 10 0 000 20z" stroke="currentColor" stroke-width="1.8"/><path d="M7 7l10 10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>`); }
+    function iconClipboard(){ return iconBase(`<path d="M9 4h6v3H9V4z" stroke="currentColor" stroke-width="1.8"/><path d="M7 7h10v14H7V7z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>`); }
+    function iconSpark(){ return iconBase(`<path d="M12 2l1.7 6.2L20 10l-6.3 1.8L12 18l-1.7-6.2L4 10l6.3-1.8L12 2z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>`); }
+
+    const ICONS = {
+      activity: iconActivity,
+      ban: iconBan,
+      box: iconBox,
+      bug: iconBug,
+      check: iconCheck,
+      clipboard: iconClipboard,
+      clock: iconClock,
+      eye: iconEye,
+      flag: iconFlag,
+      graduation: iconGraduation,
+      inbox: iconInbox,
+      layers: iconLayers,
+      lock: iconLock,
+      mapPin: iconMapPin,
+      refresh: iconRefresh,
+      repeat: iconRepeat,
+      road: iconRoad,
+      scissors: iconScissors,
+      settings: iconSettings,
+      shield: iconShield,
+      shuffle: iconShuffle,
+      spark: iconSpark,
+      star: iconStar,
+      target: iconTarget,
+      tool: iconTool,
+      trend: iconTrend,
+      users: iconUsers
+    };
+
+    function resolveIcon(icon){
+      if (!icon) return "";
+      if (String(icon).includes("<svg")) return icon;
+      const renderer = ICONS[icon];
+      return renderer ? renderer() : "";
+    }
+
+    function applyDeckMeta(meta = {}){
+      if (meta.documentTitle) {
+        document.title = meta.documentTitle;
+      }
+      if (meta.brandTitle) {
+        brandTitleEl.textContent = meta.brandTitle;
+      }
+      if (meta.brandSubtitle) {
+        brandSubtitleEl.textContent = meta.brandSubtitle;
+      }
+      if (meta.monogram) {
+        const monogramEl = document.querySelector(".monogram");
+        if (monogramEl) monogramEl.textContent = meta.monogram;
+      }
+    }
+
+    function normalizeDeckPayload(payload){
+      const deckSlides = Array.isArray(payload) ? payload : payload?.slides;
+      if (!Array.isArray(deckSlides)) {
+        throw new Error("The JSON file must be an array of slides or an object with a slides array.");
+      }
+      return SHOW_DIVIDERS ? deckSlides : deckSlides.filter((slide) => slide.type !== "divider");
+    }
+
+    async function loadDeck(){
+      renderStatus("Loading deck", `Reading ${DEFAULT_SLIDE_SOURCE}...`);
+      progressChip.textContent = "0 / 0";
+
+      const response = await fetch(DEFAULT_SLIDE_SOURCE);
+      if (!response.ok) {
+        throw new Error(`Unable to load ${DEFAULT_SLIDE_SOURCE} (${response.status}).`);
+      }
+
+      const payload = await response.json();
+      applyDeckMeta(payload.meta);
+      slides = normalizeDeckPayload(payload);
+
+      if (!slides.length) {
+        throw new Error(`The file ${DEFAULT_SLIDE_SOURCE} loaded, but it does not contain any slides.`);
+      }
+
+      buildNav();
+      go(currentIndexFromHash());
+    }
+
+    function renderLoadError(error){
+      buildNav();
+      progressChip.textContent = "0 / 0";
+      prevBtn.disabled = true;
+      nextBtn.disabled = true;
+      prevBtn.style.opacity = .6;
+      nextBtn.style.opacity = .6;
+      renderStatus(
+        "Deck load failed",
+        `${error.message} Serve this folder over HTTP, then reload. Example: python3 -m http.server`
+      );
+    }
+
+    // ------------------------- Init -------------------------
+    loadDeck().catch(renderLoadError);
+  </script>
+</body>
+</html>

@@ -1,0 +1,399 @@
+{
+	"meta": {
+		"documentTitle": "Strategic Architecture for a UK Border Service",
+		"brandTitle": "Principal Architect Interview",
+		"brandSubtitle": "Home Office border-service scenario",
+		"monogram": "PA"
+	},
+	"slides": [
+		{
+			"id": "opening",
+			"type": "divider",
+			"title": "Strategic Architecture for a UK Border Service",
+			"subtitle": "Owning the end-to-end architecture for a time-critical border programme under delivery pressure.",
+			"chips": [
+				{ "label": "Outcomes first", "color": "var(--c)" },
+				{ "label": "Fast and safe", "color": "var(--b)" },
+				{ "label": "Built to last", "color": "var(--d)" }
+			]
+		},
+		{
+			"id": "outcomes-first",
+			"title": "Context and Problem Statement",
+			"subtitle": "As I understand the task, I am setting out the key deliverables and the steps I would take to own the end-to-end architecture and give the Delivery Director confidence to support that approach.",
+			"badges": [
+				{ "label": "Operational context", "color": "var(--c)" },
+				{ "label": "Outcome-led", "color": "var(--b)" },
+				{ "label": "High-pressure environment", "color": "var(--d)" }
+			],
+			"left": {
+				"type": "image",
+				"src": "arrivals.png",
+				"kicker": "Border environment",
+				"title": "Technology is visible and experienced at the border",
+				"prompt": "Operational flow, queue pressure, and user experience all become visible immediately in a live border setting.",
+				"caption": "A few seconds of latency or a confusing interaction becomes a queue, a workaround, or a poor decision environment.",
+				"tags": ["arrivals", "live operation", "queue pressure", "user flow"]
+			},
+			"right": [
+				{
+					"type": "callout",
+					"title": "My reading of the brief",
+					"bullets": [
+						"Own the full end-to-end architecture for the technology delivery",
+						"Make technology choices that are innovative, robust, and long-lasting",
+						"Set out the key architecture deliverables and the steps to produce them",
+						"Give the Delivery Director confidence to support the approach"
+					]
+				},
+				{
+					"type": "kv",
+					"title": "Measures to align around",
+					"rows": [
+						{ "k": "Journey time", "v": "Shorter end-to-end flow" },
+						{ "k": "Throughput", "v": "More people processed safely" },
+						{ "k": "Interventions", "v": "Fewer avoidable hand-offs" },
+						{ "k": "Availability", "v": "Stable service under load" }
+					]
+				}
+			],
+			"foot": "Architecture becomes useful when it moves the right metrics."
+		},
+		{
+			"id": "decision-rules",
+			"title": "Technical Choices: How I Would Decide",
+			"subtitle": "Owning end-to-end architecture means making explicit choices across buy/build, cloud platform, integration, data, resilience, and supplier strategy.",
+			"badges": [
+				{ "label": "Choice framework", "color": "var(--a)" },
+				{ "label": "Trade-offs explicit", "color": "var(--c)" },
+				{ "label": "Principal architect scope", "color": "var(--b)" }
+			],
+			"left": {
+				"type": "cards",
+				"headline": "What I would evaluate first",
+				"cards": [
+					{
+						"icon": "users",
+						"title": "User and operational need",
+						"text": "Who uses it, where it is used, and what delay or failure does in the live operation."
+					},
+					{
+						"icon": "activity",
+						"title": "Performance and resilience",
+						"text": "Latency, throughput, recovery, degraded mode, and supportability under real load."
+					},
+					{
+						"icon": "shield",
+						"title": "Security and data",
+						"text": "Trust boundaries, information sensitivity, privacy obligations, and audit evidence."
+					},
+					{
+						"icon": "tool",
+						"title": "Buy versus build",
+						"text": "Keep policy and orchestration in-house; buy specialist capabilities where the market is mature."
+					},
+					{
+						"icon": "shuffle",
+						"title": "Interoperability",
+						"text": "Open interfaces, supplier substitution, and clean integration into the wider estate."
+					},
+					{
+						"icon": "refresh",
+						"title": "Longevity and cost",
+						"text": "Total cost of ownership, lock-in risk, and how easily the service can evolve."
+					}
+				]
+			},
+			"right": [
+				{
+					"type": "callout",
+					"title": "Examples of decisions I would expect early",
+					"bullets": [
+						"Which capabilities are strategic and must remain Home Office-owned",
+						"Which specialist edge capabilities should be sourced from suppliers",
+						"What hosting model best meets performance, security, and operability needs",
+						"Which integrations must be synchronous and which should be event-driven"
+					]
+				},
+				{
+					"type": "kv",
+					"title": "My decision test",
+					"rows": [
+						{ "k": "Faster delivery", "v": "Only if control is retained" },
+						{
+							"k": "Managed service",
+							"v": "If it improves reliability and pace"
+						},
+						{ "k": "Supplier product", "v": "If lock-in stays manageable" }
+					]
+				}
+			],
+			"foot": "The role is to make the important trade-offs explicit and defensible."
+		},
+		{
+			"id": "technical-choices",
+			"title": "Reference Technology Choices",
+			"subtitle": "I would choose service patterns that are innovative where it matters, robust in operation, and long-lasting in how they can evolve.",
+			"badges": [
+				{ "label": "Cloud platform choices", "color": "var(--d)" },
+				{ "label": "Service model", "color": "var(--c)" },
+				{ "label": "Long-lasting architecture", "color": "var(--b)" }
+			],
+			"left": {
+				"type": "diagram",
+				"headline": "Example target service model",
+				"layers": [
+					{
+						"tone": "var(--d)",
+						"icon": "eye",
+						"name": "Edge and interaction layer",
+						"desc": "Traveller-facing devices, officer tools, and specialist supplier hardware such as document and biometric capture."
+					},
+					{
+						"tone": "var(--c)",
+						"icon": "layers",
+						"name": "Digital service platform",
+						"desc": "Managed API gateway, container or serverless services, workflow orchestration, and rules services under Home Office control."
+					},
+					{
+						"tone": "var(--b)",
+						"icon": "shuffle",
+						"name": "Integration and data services",
+						"desc": "Event bus or queues for decoupling, managed relational stores for operational state, cache for speed, and object storage for evidence."
+					},
+					{
+						"tone": "var(--a)",
+						"icon": "clipboard",
+						"name": "Security, audit, and operations",
+						"desc": "Identity, secrets, key management, monitoring, tracing, alerting, logging, and audit evidence designed in from the start."
+					}
+				]
+			},
+			"right": [
+				{
+					"type": "callout",
+					"title": "Examples of the cloud choices behind this",
+					"bullets": [
+						"Use managed compute platforms for core services rather than bespoke VM estates",
+						"Use API gateways to control North-South traffic, enforce policy, and standardise interfaces",
+						"Use a service mesh to control East-West traffic between internal services",
+						"Use queues or eventing where device and partner integrations need resilience",
+						"Use managed data, identity, and observability services to reduce undifferentiated operational load"
+					]
+				},
+				{
+					"type": "kv",
+					"title": "Why these are the right kinds of choices",
+					"rows": [
+						{
+							"k": "Innovative",
+							"v": "Use managed capabilities where they add speed"
+						},
+						{ "k": "Robust", "v": "Design for recovery and degraded mode" },
+						{
+							"k": "Long-lasting",
+							"v": "Avoid brittle point-to-point coupling"
+						},
+						{ "k": "Controllable", "v": "Keep policy and orchestration owned" }
+					]
+				}
+			],
+			"foot": "The exact provider matters less than choosing the right service patterns and ownership boundaries."
+		},
+		{
+			"id": "deliverables",
+			"title": "Architecture Deliverables I Would Own",
+			"subtitle": "The Principal Architect role is to create the artefacts that guide delivery, anchor decisions, and hold the end-to-end design together.",
+			"badges": [
+				{ "label": "Architecture ownership", "color": "var(--a)" },
+				{ "label": "Decision support", "color": "var(--d)" },
+				{ "label": "Programme control", "color": "var(--c)" },
+				{ "label": "C4 views", "color": "var(--b)" },
+				{ "label": "Optionality preserved", "color": "var(--f)" }
+			],
+			"left": {
+				"type": "grid",
+				"headline": "Key deliverables",
+				"items": [
+					{
+						"icon": "target",
+						"k": "Architecture vision",
+						"v": "Outcome-led north star, principles, scope, constraints, and assumptions."
+					},
+					{
+						"icon": "layers",
+						"k": "Target and transition states",
+						"v": "Context, target architecture, and phased path from pilot to scaled rollout."
+					},
+					{
+						"icon": "activity",
+						"k": "NFRs and quality scenarios",
+						"v": "Latency, throughput, resilience, recovery, security, and operability requirements."
+					},
+					{
+						"icon": "lock",
+						"k": "Data and security architecture",
+						"v": "Information flows, privacy controls, trust boundaries, and audit model."
+					},
+					{
+						"icon": "tool",
+						"k": "Technology choice pack",
+						"v": "Buy/build decisions, cloud service selections, supplier standards, and rationale."
+					},
+					{
+						"icon": "clipboard",
+						"k": "ADRs and governance",
+						"v": "Architecture Decision Records, design authority inputs, and assurance traceability."
+					}
+				]
+			},
+			"right": [
+				{
+					"type": "callout",
+					"title": "Why these matter to the Delivery Director",
+					"bullets": [
+						"Provide a clear basis for decisions on scope, suppliers, and risk",
+						"Create a shared rulebook for internal teams and delivery partners",
+						"Surface integration and assurance risks early",
+						"Stop the programme fragmenting into disconnected technical choices",
+						"Create paved roads so teams do the right thing by default"
+					]
+				},
+				{
+					"type": "kv",
+					"title": "What I would actively govern",
+					"rows": [
+						{ "k": "Standards", "v": "Interfaces, patterns, controls" },
+						{ "k": "Choices", "v": "Captured as ADRs with rationale" },
+						{ "k": "Views", "v": "C4 for clarity by audience" },
+						{ "k": "Optionality", "v": "Preserved where change is likely" },
+						{ "k": "Assurance", "v": "Ongoing, not end-loaded" }
+					]
+				}
+			],
+			"foot": "Owning the architecture means owning the integrity of these decisions end to end."
+		},
+		{
+			"id": "delivery-approach",
+			"title": "High-Level Process and Key Steps",
+			"subtitle": "Assuming Home Office follows the GDS delivery model, I would align the architecture work to Discovery, Alpha, Beta, and Live while keeping decisions traceable and delivery moving.",
+			"badges": [
+				{ "label": "Interviews and workshops", "color": "var(--b)" },
+				{ "label": "Option assessment", "color": "var(--c)" },
+				{ "label": "Proof before scale", "color": "var(--d)" },
+				{ "label": "Lean TOGAF", "color": "var(--a)" },
+				{ "label": "GDS aligned", "color": "var(--c)" },
+				{ "label": "MVP slices", "color": "var(--f)" }
+			],
+			"left": {
+				"type": "timeline",
+				"headline": "How I would run the architecture",
+				"steps": [
+					{
+						"tone": "var(--c)",
+						"icon": "eye",
+						"t": "Discovery",
+						"d": "Interviews, frontline observation, as-is mapping, and problem framing. Understand users, constraints, policy intent, and whether it is worth proceeding."
+					},
+					{
+						"tone": "var(--b)",
+						"icon": "users",
+						"t": "Alpha",
+						"d": "Workshops, option assessment, and thin prototypes to test risky assumptions and shape the target architecture."
+					},
+					{
+						"tone": "var(--d)",
+						"icon": "tool",
+						"t": "Private beta",
+						"d": "Build MVP slices, prove operational readiness, and iterate with a limited audience under controlled conditions."
+					},
+					{
+						"tone": "var(--a)",
+						"icon": "activity",
+						"t": "Public beta",
+						"d": "Scale usage, measure performance, refine support models, and harden the service against real operational demand."
+					},
+					{
+						"tone": "var(--f)",
+						"icon": "road",
+						"t": "Live",
+						"d": "Operate, improve, and evolve the service with ADRs, paved roads, and minimal-impact change over time."
+					}
+				]
+			},
+			"right": [
+				{
+					"type": "callout",
+					"title": "Architecture activities within the GDS model",
+					"bullets": [
+						"Discovery interviews and service mapping before building anything",
+						"Alpha options work across buy/build, cloud patterns, and supplier choices",
+						"Private beta delivery in thin MVP slices with real feedback loops",
+						"Lean TOGAF governance and ADRs to keep choices traceable without slowing delivery",
+						"Paved roads to help teams make the right choices by default"
+					]
+				},
+				{
+					"type": "kv",
+					"title": "Outputs I would expect by phase",
+					"rows": [
+						{ "k": "Discovery", "v": "Problem framed and evidence gathered" },
+						{ "k": "Alpha", "v": "Options tested and target shape clearer" },
+						{ "k": "Beta", "v": "MVP slices proven and iterated" },
+						{ "k": "Live", "v": "Governed improvement at scale" }
+					]
+				}
+			],
+			"foot": "The method matters because it is how good architecture gets translated into delivery."
+		},
+		{
+			"id": "leadership-support",
+			"title": "What This Approach Gives the Delivery Director",
+			"subtitle": "A Principal Architect should give delivery leadership confidence that the programme can move fast without losing control of risk, quality, or long-term flexibility.",
+			"badges": [
+				{ "label": "Leadership support", "color": "var(--d)" },
+				{ "label": "Cross-supplier control", "color": "var(--a)" },
+				{ "label": "Delivery confidence", "color": "var(--b)" }
+			],
+			"left": {
+				"type": "image",
+				"src": "senior-leaders.png",
+				"kicker": "Leadership and governance",
+				"title": "Leadership support turns architecture into delivery control",
+				"prompt": "A strong architecture function gives the programme a way to make fast decisions without fragmenting the solution.",
+				"caption": "This is governance in service of delivery: focused, collaborative, and grounded in operational reality.",
+				"tags": [
+					"leadership",
+					"decision making",
+					"collaboration",
+					"programme control"
+				]
+			},
+			"right": [
+				{
+					"type": "callout",
+					"title": "What the Delivery Director can expect",
+					"bullets": [
+						"Clear architecture choices tied to operational outcomes and programme risk",
+						"A coherent delivery model across internal teams and external suppliers",
+						"Early visibility of the hardest risks and the path to de-risk them"
+					]
+				},
+				{
+					"type": "kv",
+					"title": "What leadership gets",
+					"rows": [
+						{ "k": "Speed", "v": "Delivered with guardrails" },
+						{ "k": "Control", "v": "Explicit decisions and standards" },
+						{ "k": "Durability", "v": "Long-term flexibility preserved" },
+						{
+							"k": "Outcome",
+							"v": "A coherent service, not disconnected products"
+						}
+					]
+				}
+			],
+			"foot": "Architecture is a delivery mechanism when leadership uses it that way."
+		}
+	]
+}
